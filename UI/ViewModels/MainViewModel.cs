@@ -83,7 +83,7 @@ namespace RevitOptimizer.UI.ViewModels
             _engine.OnFinished += OnOptimizationFinished;
 
             OptimizeCommand = new RelayCommand(async _ => await ExecuteOptimizeAsync(), _ => CanOptimize);
-            CloseCommand = new RelayCommand(_ => Application.Current.Shutdown());
+            CloseCommand = new RelayCommand(_ => System.Windows.Application.Current.Shutdown());
 
             LoadAddins();
         }
@@ -100,7 +100,7 @@ namespace RevitOptimizer.UI.ViewModels
 
         private void AppendLog(string message)
         {
-            Application.Current.Dispatcher.Invoke(() =>
+            System.Windows.Application.Current.Dispatcher.Invoke(() =>
             {
                 Logs += message + Environment.NewLine;
                 OnLogAppended?.Invoke();
@@ -118,7 +118,7 @@ namespace RevitOptimizer.UI.ViewModels
 
         private void OnOptimizationFinished()
         {
-            Application.Current.Dispatcher.Invoke(() =>
+            System.Windows.Application.Current.Dispatcher.Invoke(() =>
             {
                 string? revitPath = _detector.FindLatestRevitExecutable();
                 if (revitPath != null)
